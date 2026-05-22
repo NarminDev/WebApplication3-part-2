@@ -1,0 +1,32 @@
+﻿@using WebApplication3.ViewModels
+@model RegisterVM
+
+<h2>Register</h2>
+
+<form method="post">
+
+    <div>
+        <label>FullName</label>
+        <input asp-for="FullName" />
+    </div>
+
+    <div>
+        <label>Username</label>
+        <input asp-for="Username" />
+    </div>
+
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" />
+    </div>
+
+    <div>
+        <label>Password</label>
+        <input asp-for="Password" />
+    </div>
+
+    <button type="submit">
+        Register
+    </button>
+
+</form>

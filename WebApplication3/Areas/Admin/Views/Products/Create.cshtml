@@ -1,0 +1,68 @@
+﻿@model WebApplication3.Models.Product
+
+@{
+    ViewData["Title"] = "Yeni Məhsul";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-5" style="max-width: 700px;">
+    <div class="card shadow">
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0">Yeni Məhsul Əlavə Et</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label fw-bold">Məhsulun Adı (Başlıq)</label>
+                    <input asp-for="Title" class="form-control" placeholder="Məsələn: Gödəkçə" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Price" class="form-label fw-bold">Qiymət ($)</label>
+                    <input asp-for="Price" type="number" step="0.01" class="form-control" placeholder="0.00" />
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ImageUrl" class="form-label fw-bold">Şəkil Faylının Adı</label>
+                    <input asp-for="ImageUrl" class="form-control" placeholder="Məsələn: product_01.jpg" />
+                    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Rating" class="form-label fw-bold">Ulduz Sayı (Reytinq: 1-5 arası)</label>
+                    <input asp-for="Rating" type="number" class="form-control" min="1" max="5" placeholder="5" />
+                    <span asp-validation-for="Rating" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ReviewCount" class="form-label fw-bold">İlkin Rəy Sayı</label>
+                    <input asp-for="ReviewCount" type="number" class="form-control" min="0" placeholder="0" />
+                    <span asp-validation-for="ReviewCount" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label fw-bold">Məhsul Haqqında Təsvir</label>
+                    <textarea asp-for="Description" class="form-control" rows="4" placeholder="Məhsul haqqında qısa məlumat yazın..."></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between pt-2">
+                    <a asp-action="Index" class="btn btn-secondary">Geri Qayıt</a>
+                    <button type="submit" class="btn btn-success px-4">Yadda Saxla</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

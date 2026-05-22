@@ -1,0 +1,78 @@
+﻿@model WebApplication3.Models.Product
+
+@{
+    ViewData["Title"] = "Məhsulu Redaktə Et";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-5" style="max-width: 700px;">
+    <div class="card shadow">
+        <div class="card-header bg-warning text-dark">
+            <h4 class="mb-0">Məhsul Məlumatlarını Yenilə</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="IsDeleted" />
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label fw-bold">Məhsulun Adı</label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Price" class="form-label fw-bold">Qiymət ($)</label>
+                    <input asp-for="Price" type="number" step="0.01" class="form-control" />
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ImageUrl" class="form-label fw-bold">Şəkil Faylının Adı</label>
+                    <input asp-for="ImageUrl" class="form-control" />
+                    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <div class="mt-2">
+                            <small class="text-muted d-block mb-1">Mövcud Şəkil:</small>
+                            <img src="~/images/@Model.ImageUrl" style="width: 80px; height: 80px; object-fit: cover; border-radius: 5px;" />
+                        </div>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Rating" class="form-label fw-bold">Ulduz Sayı (1-5)</label>
+                    <input asp-for="Rating" type="number" class="form-control" min="1" max="5" />
+                    <span asp-validation-for="Rating" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ReviewCount" class="form-label fw-bold">Rəy Sayı</label>
+                    <input asp-for="ReviewCount" type="number" class="form-control" min="0" />
+                    <span asp-validation-for="ReviewCount" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label fw-bold">Məhsul Haqqında Təsvir</label>
+                    <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between pt-2">
+                    <a asp-action="Index" class="btn btn-secondary">Ləğv Et</a>
+                    <button type="submit" class="btn btn-warning px-4 fw-bold">Dəyişiklikləri Saxla</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
